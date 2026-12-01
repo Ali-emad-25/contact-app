@@ -4,11 +4,16 @@ import 'package:contact_app/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+typedef OnPressedDelete = void Function();
+typedef OnPressedEdit = void Function();
+
 class InfoWidget extends StatelessWidget {
-  final String? profileImage;
+  final File? profileImage;
   final String userName;
   final String userEmail;
   final String userPhone;
+  final OnPressedDelete onPressedDelete;
+  final OnPressedEdit onPressedEdit;
 
   const InfoWidget({
     super.key,
@@ -16,6 +21,8 @@ class InfoWidget extends StatelessWidget {
     required this.userName,
     required this.userEmail,
     required this.userPhone,
+    required this.onPressedDelete,
+    required this.onPressedEdit,
   });
 
   @override
@@ -34,8 +41,8 @@ class InfoWidget extends StatelessWidget {
                 borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
                 border: Border.all(width: 1, color: AppColors.goldColor),
               ),
-              child: profileImage != null && profileImage!.isNotEmpty
-                  ? Image.file(File(profileImage!), fit: BoxFit.cover)
+              child: profileImage != null
+                  ? Image.file(profileImage!, fit: BoxFit.cover)
                   : Icon(Icons.person, size: 75.r, color: AppColors.goldColor),
             ),
 
@@ -128,7 +135,7 @@ class InfoWidget extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8.r),
                         ),
                       ),
-                      onPressed: () {},
+                      onPressed: onPressedEdit,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         spacing: 4.w,
@@ -160,7 +167,7 @@ class InfoWidget extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8.r),
                         ),
                       ),
-                      onPressed: () {},
+                      onPressed: onPressedDelete,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         spacing: 4.w,
